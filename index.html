@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6ede1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="训练小站" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>训练小站｜Jade Fit</title>
+  <style>
+    :root{
+      --bg:#f6ede1; --screen:#fff9ef; --card:#fffdf8; --ink:#292521; --muted:#80776c;
+      --line:#eadfce; --accent:#d98252; --accent2:#7b8f62; --accent2-soft:#edf4e6;
+      --soft:#f8ead9; --gray:#eee7dc; --red:#b35c35; --shadow:0 18px 50px rgba(65,46,30,.14);
+      --r:24px; --safe-bottom:env(safe-area-inset-bottom);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 18% 8%,#fff7eb 0,#f6ede1 32%,#eadfce 100%);}
+    button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+    .phone-shell{min-height:100%;width:min(430px,100%);margin:0 auto;background:linear-gradient(180deg,#fffaf2 0%,#f8efe4 100%);position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.04),var(--shadow);overflow:hidden}
+    @media(min-width:520px){body{padding:22px 0}.phone-shell{min-height:calc(100vh - 44px);border-radius:42px;border:8px solid #25211d}.home-indicator{display:block}}
+    .status{height:34px;padding:10px 18px 0;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:#4b4037}.status .dots{letter-spacing:1px;color:#76685c}.home-indicator{display:none;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);width:120px;height:5px;background:rgba(0,0,0,.22);border-radius:99px;z-index:50}
+    .appbar{position:sticky;top:0;z-index:10;padding:6px 16px 12px;background:rgba(255,250,242,.82);backdrop-filter:blur(14px)}
+    .title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.app-title{font-size:28px;font-weight:950;letter-spacing:-.06em;line-height:1.05}.subtitle{font-size:12px;color:var(--muted);margin-top:5px}.today-badge{background:#2f2c28;color:white;border-radius:18px;padding:8px 10px;text-align:right;min-width:76px}.today-badge b{font-size:18px;display:block;line-height:1}.today-badge span{font-size:11px;color:#f2e6d7}
+    .content{padding:0 14px 94px}.card{background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:12px 0;box-shadow:0 12px 30px rgba(75,52,30,.08)}
+    h2{font-size:19px;margin:0 0 10px;letter-spacing:-.04em}.mini{font-size:12px;color:var(--muted);margin:3px 0 0;line-height:1.45}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 12px;border-radius:999px;background:#2f2c28;color:#fff;font-size:13px;font-weight:900;box-shadow:0 8px 18px rgba(0,0,0,.10)}.btn.light{background:#fff8ef;color:#6c4d39;border:1px solid var(--line);box-shadow:none}.btn.green{background:var(--accent2)}.btn.red{background:#fff0ea;color:#9d4527;border:1px solid #f0d1c1;box-shadow:none}.btn.full{width:100%;border-radius:18px;padding:13px}
+    .week-nav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}.week-range{text-align:center;font-size:13px;font-weight:900;color:#5b4e43}.weekbar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.daytab{min-height:72px;border:1px solid var(--line);border-radius:16px;background:#fffaf2;text-align:center;padding:8px 3px;position:relative}.daytab.active{border-color:var(--accent);background:#fff2e2;box-shadow:0 8px 18px rgba(217,130,82,.15)}.daytab.today:after{content:"今";position:absolute;top:4px;right:4px;background:var(--accent);color:#fff;font-size:10px;border-radius:99px;padding:1px 5px}.dow{font-size:11px;font-weight:900;color:var(--muted)}.date{font-size:19px;font-weight:950;line-height:1.25}.tiny{font-size:9px;color:#8d8377;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dotline{margin-top:2px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d6c8b6;margin:0 1px}.dot.done{background:var(--accent2)}
+    .plan-day{border:1px solid var(--line);background:#fffaf2;border-radius:20px;padding:12px;margin-top:10px}.plan-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.plan-head strong{font-size:15px}.chip-wrap{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chip{border:1px solid var(--line);border-radius:999px;background:#fffdf8;color:#5c5147;font-size:12px;font-weight:800;padding:6px 9px}.chip.green{background:var(--accent2-soft);border-color:#cbd9bd;color:#50653a}.chip.orange{background:var(--soft);border-color:#efd1b5;color:#7c4b2f}.chip.gray{background:var(--gray);color:#685f56}.chip.red{background:#fff0ea;border-color:#f0d1c1;color:#9d4527}.empty{border:1px dashed #d9cbb8;border-radius:20px;background:#fffaf2;padding:18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.55}.day-actions{margin-top:10px;display:flex;gap:8px}.day-actions .btn{font-size:12px;padding:8px 10px;box-shadow:none}.remove{padding-right:7px}
+    .check-summary{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.big-num{font-size:36px;font-weight:950;letter-spacing:-.06em}.progress{height:9px;background:#eee2d2;border-radius:99px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--accent2);width:0%;border-radius:99px}.activity{border:1px solid var(--line);border-radius:20px;background:#fffaf2;margin-top:12px;overflow:hidden}.activity-head{padding:12px 13px;background:#fff6ea;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}.activity-title{font-weight:950;font-size:15px}.task{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-bottom:1px dashed #e8dccb}.task:last-child{border-bottom:0}.task input{width:23px;height:23px;margin:0;accent-color:var(--accent2);flex:0 0 auto}.task label{font-size:14px;line-height:1.35}.task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.task.done label{text-decoration:line-through;color:#8f867b}
+    .field{margin-top:12px}.field label{display:block;font-size:13px;font-weight:900;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:16px;padding:11px 12px;outline:none;font-size:14px}.field textarea{min-height:96px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick-note{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.quick-note button{font-size:12px;border-radius:999px;background:#f5eadc;color:#6d503d;padding:6px 9px}.tip{font-size:12px;color:#7b7065;background:#fff7ec;border:1px solid var(--line);border-radius:16px;padding:10px 11px;line-height:1.55}
+    .tabs{position:fixed;left:50%;bottom:calc(12px + var(--safe-bottom));transform:translateX(-50%);width:min(402px,calc(100% - 28px));z-index:20;background:rgba(255,253,248,.92);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 14px 34px rgba(42,28,16,.16);border-radius:26px;padding:7px;display:grid;grid-template-columns:1fr 1fr;gap:7px}.tabbtn{border-radius:20px;padding:10px 6px;font-size:13px;font-weight:950;color:#70655b}.tabbtn.active{background:#2f2c28;color:white}.panel{display:none}.panel.active{display:block}
+    .modal-mask{position:fixed;inset:0;background:rgba(30,24,18,.42);display:none;align-items:flex-end;justify-content:center;z-index:40}.modal-mask.show{display:flex}.modal{width:min(430px,100%);max-height:88vh;overflow:auto;background:#fffdf8;border-radius:28px 28px 0 0;border:1px solid var(--line);padding:16px 14px calc(16px + var(--safe-bottom));box-shadow:0 -18px 45px rgba(0,0,0,.22)}.modal-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.xbtn{width:38px;height:38px;border-radius:50%;background:#f1e6d8;color:#6b5140;font-weight:950}.picker-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pick{border:1px solid var(--line);background:#fffaf2;border-radius:18px;padding:11px;text-align:left}.pick strong{display:block;font-size:14px}.pick small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.pick.selected{border-color:#b8caa8;background:var(--accent2-soft)}.modal-foot{position:sticky;bottom:-16px;background:linear-gradient(180deg,rgba(255,253,248,.72),#fffdf8 45%);padding-top:12px;margin-top:12px}.custom-add{display:flex;gap:8px}.custom-add input{flex:1;border:1px solid var(--line);background:#fffdf8;border-radius:16px;padding:11px 12px;min-width:0}.toast{position:fixed;left:50%;bottom:calc(88px + var(--safe-bottom));transform:translateX(-50%) translateY(12px);z-index:60;background:#2f2c28;color:white;border-radius:999px;padding:9px 13px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .file-input{display:none}.install-box{display:none}.install-box.show{display:block}
+    @media(max-width:360px){.content{padding-left:10px;padding-right:10px}.weekbar{gap:4px}.daytab{border-radius:14px}.grid2{grid-template-columns:1fr}.picker-grid{grid-template-columns:1fr}.app-title{font-size:25px}}
+  </style>
+</head>
+<body>
+  <main class="phone-shell">
+    <div class="status"><span id="clock">9:41</span><span class="dots">●●●  86%</span></div>
+    <header class="appbar">
+      <div class="title-row">
+        <div><div class="app-title">训练小站</div><div class="subtitle">一周计划 · 今日打卡 · 本地保存</div></div>
+        <div class="today-badge"><b id="todayNum">24</b><span id="todayDow">周三</span></div>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="card">
+        <div class="week-nav">
+          <button class="btn light" id="prevWeek">‹</button>
+          <div class="week-range" id="weekRange">本周</div>
+          <button class="btn light" id="nextWeek">›</button>
+        </div>
+        <div class="weekbar" id="weekbar"></div>
+      </section>
+
+      <section class="panel active" id="planPanel">
+        <section class="card">
+          <div class="row">
+            <div><h2>本周计划</h2><p class="mini">选中日期后添加计划，保存后会同步到当天打卡。</p></div>
+            <button class="btn green" id="openAddPlan">＋ 添加</button>
+          </div>
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn light" id="todayWeek">回到本周</button>
+            <button class="btn light" id="applyDefault">套用常用</button>
+            <button class="btn red" id="clearWeek">清空本周</button>
+          </div>
+          <div id="planner"></div>
+        </section>
+
+        <section class="card install-box" id="installBox">
+          <h2>放到手机桌面</h2>
+          <p class="mini">部署到 GitHub Pages / Vercel 后，用手机浏览器打开链接，再添加到主屏幕。以后点桌面图标打开，就像小程序。</p>
+          <button class="btn green full" id="installBtn" style="margin-top:10px">安装到桌面</button>
+        </section>
+      </section>
+
+      <section class="panel" id="checkPanel">
+        <section class="card">
+          <div class="check-summary">
+            <div>
+              <h2 id="checkTitle">今日打卡</h2>
+              <p class="mini" id="checkSub">读取本周计划中…</p>
+              <div class="progress"><span id="totalProgress"></span></div>
+            </div>
+            <div class="big-num" id="doneNum">0/0</div>
+          </div>
+          <div id="todayActivities"></div>
+        </section>
+
+        <section class="card">
+          <h2>今日记录</h2>
+          <div class="grid2">
+            <div class="field"><label>体重 kg</label><input id="weight" inputmode="decimal" placeholder="例如 56.6" /></div>
+            <div class="field"><label>睡眠 h</label><input id="sleep" inputmode="decimal" placeholder="例如 7.5" /></div>
+          </div>
+          <div class="field"><label>状态</label><select id="energy"><option value="">选择一下</option><option>状态很好</option><option>正常</option><option>有点累</option><option>生理期/恢复期</option><option>需要降强度</option></select></div>
+          <div class="field"><label>备注</label><textarea id="note" placeholder="比如：腿有点沉、今天喝酒/睡少、拳击强度大、心率情况……"></textarea></div>
+          <div class="quick-note"><button data-note="今天降强度，不硬扛。">降强度</button><button data-note="睡眠一般，训练只做低配版。">睡眠一般</button><button data-note="运动后状态不错。">状态不错</button><button data-note="腿沉，减少跑跳。">腿沉</button></div>
+        </section>
+
+        <section class="card">
+          <h2>数据备份</h2>
+          <p class="mini">数据保存在这台手机的浏览器里。建议每周或每月导出一次备份，换手机时再导入。</p>
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn light" id="exportData">导出备份</button>
+            <button class="btn light" id="importDataBtn">导入备份</button>
+            <button class="btn red" id="resetAll">清空全部</button>
+          </div>
+          <input class="file-input" id="importData" type="file" accept="application/json" />
+        </section>
+
+        <section class="card"><div class="tip">小提醒：刷新页面、退出再打开，数据都会保留；但清理浏览器网站数据、换手机、无痕模式会丢，所以备份按钮很重要。</div></section>
+      </section>
+    </div>
+
+    <nav class="tabs">
+      <button class="tabbtn active" data-panel="planPanel">本周计划</button>
+      <button class="tabbtn" data-panel="checkPanel">当日打卡</button>
+    </nav>
+  </main>
+  <div class="home-indicator"></div>
+
+  <div class="modal-mask" id="planModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div><h2>添加计划</h2><p class="mini" id="modalSub">选择日期和运动项目</p></div>
+        <button class="xbtn" id="closeModal">×</button>
+      </div>
+      <div class="field"><label>日期</label><select id="modalDate"></select></div>
+      <div class="field"><label>运动项目</label><div class="picker-grid" id="pickerGrid"></div></div>
+      <div class="field"><label>自定义项目</label><div class="custom-add"><input id="customPlanName" placeholder="例如：普拉提 / 游泳 / 拉伸 20 分钟" /><button class="btn light" id="addCustomInModal">加入</button></div></div>
+      <div class="modal-foot"><button class="btn green full" id="saveModalPlan">保存到周计划</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast">已保存</div>
+
+  <script>
+    const KEY='jade-fit-pwa-v1';
+    const DOW=['周一','周二','周三','周四','周五','周六','周日'];
+    const templates={
+      climb_normal:{name:'正常爬坡',color:'orange',tasks:[['完成 40–45 分钟','坡度 8–11，速度 3.8–4.3，心率 120–140'],['训练后拉伸小腿/髋屈肌','各 45–60 秒']]},
+      climb_light:{name:'轻爬坡',color:'orange',tasks:[['完成 25–40 分钟','坡度 5–8，速度 3.5–4.0，轻松不累腿'],['确认晚上训练状态','如果晚上拳击，早上不要刷强度']]},
+      elliptical:{name:'椭圆机',color:'orange',tasks:[['完成 25–45 分钟','低冲击，恢复优先'],['简单拉伸','肩颈、髋、腿后侧']]},
+      boxing:{name:'拳击',color:'green',tasks:[['完成拳击课','不额外叠加强 HIIT'],['课后补水','出汗多时补电解质'],['拉伸肩颈/背/小腿','每个位置 45 秒']]},
+      upper:{name:'上肢 + 核心',color:'green',tasks:[['热身 8 分钟','椭圆机/划船机 + 弹力带开肩'],['高位下拉 3 组','10–12 次，手肘向身体两侧下拉'],['坐姿划船 3 组','肩胛向后夹，背发力'],['推胸 3 组','哑铃卧推或器械推胸'],['侧平举 2–3 组','轻重量，做肩线条'],['核心 2–3 组','死虫 / 平板 / 侧桥'],['拉伸 5 分钟','胸小肌、背阔肌、肩颈']]},
+      lower:{name:'臀腿 + 背',color:'green',tasks:[['热身 10 分钟','臀桥 + 弹力带侧走'],['臀推 3–4 组','顶峰停 1 秒，不用腰顶'],['罗马尼亚硬拉 2–3 组','背平、髋往后坐'],['腿弯举 / 髋外展','各 2–3 组，慢一点'],['背部拉 3 组','高位下拉或坐姿划船'],['收尾拉伸','臀、腿后侧、小腿']]},
+      cf:{name:'CF / Hyrox',color:'red',tasks:[['完成课程','当天不再叠加臀腿力量'],['记录强度','备注里写是否腿沉/手臂酸'],['恢复拉伸 10 分钟','髋屈肌、臀、小腿、背']]},
+      run:{name:'轻松跑',color:'orange',tasks:[['完成 3–5km','不追配速，能说话的强度'],['跑后拉伸','小腿、臀、腿后侧']]},
+      walk:{name:'散步 / 拉伸',color:'gray',tasks:[['散步 20–40 分钟','恢复为主'],['拉伸 10 分钟','让身体放松']]},
+      rest:{name:'休息',color:'gray',tasks:[['今天主动休息','不补偿式训练'],['早睡/放松','保证恢复']]}
+    };
+    const order=['climb_normal','climb_light','elliptical','boxing','upper','lower','cf','run','walk','rest'];
+    const defaultPlan=[['climb_normal','upper'],['climb_light','boxing'],['elliptical'],['climb_light','boxing'],['lower'],['walk'],['run']];
+    let state=loadState(); let selectedDate=toISO(new Date()); let weekStart=getMonday(new Date()); let modalDraft={date:selectedDate,activities:[],custom:[]}; let deferredPrompt=null;
+    function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{days:{}}}catch(e){return{days:{}}}}
+    function saveState(){localStorage.setItem(KEY,JSON.stringify(state))}
+    function toISO(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return x.toISOString().slice(0,10)}
+    function parseISO(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+    function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+    function getMonday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=x.getDay()||7;x.setDate(x.getDate()-day+1);return x}
+    function fmt(d){return `${d.getMonth()+1}/${d.getDate()}`}
+    function cnDate(iso){const d=parseISO(iso);return `${d.getMonth()+1}月${d.getDate()}日`}
+    function dayIndex(iso){return (parseISO(iso).getDay()+6)%7}
+    function ensureDay(iso){if(!state.days[iso]) state.days[iso]={activities:[],custom:[],done:{},weight:'',sleep:'',energy:'',note:''};return state.days[iso]}
+    function tasksFor(iso){const day=ensureDay(iso),tasks=[];day.activities.forEach(k=>(templates[k]?.tasks||[]).forEach((t,i)=>tasks.push({id:`${k}.${i}`,activity:k,title:t[0],desc:t[1]})));day.custom.forEach((n,i)=>tasks.push({id:`custom.${i}`,activity:'custom',title:`完成：${n}`,desc:'自定义项目，可在备注里写强度和时长'}));return tasks}
+    function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});document.getElementById('todayNum').textContent=now.getDate();document.getElementById('todayDow').textContent=DOW[(now.getDay()+6)%7]}
+    function showToast(s='已保存'){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),1300)}
+    function render(){renderWeek();renderPlanner();renderCheckin();}
+    function renderWeek(){document.getElementById('weekRange').textContent=`${fmt(weekStart)} - ${fmt(addDays(weekStart,6))}`;const box=document.getElementById('weekbar');box.innerHTML='';for(let i=0;i<7;i++){const d=addDays(weekStart,i),iso=toISO(d),day=ensureDay(iso),all=tasksFor(iso),done=all.filter(t=>day.done[t.id]).length;const b=document.createElement('button');b.className='daytab'+(iso===selectedDate?' active':'')+(iso===toISO(new Date())?' today':'');const names=[...day.activities.map(k=>templates[k]?.name||k),...day.custom];b.innerHTML=`<div class="dow">${DOW[i]}</div><div class="date">${d.getDate()}</div><div class="dotline">${all.length?`<span class="dot ${done===all.length?'done':''}"></span>`:''}</div><div class="tiny">${names.slice(0,2).join(' · ')||'未排'}</div>`;b.onclick=()=>{selectedDate=iso;render();};box.appendChild(b)}}
+    function renderPlanner(){const box=document.getElementById('planner');box.innerHTML='';for(let i=0;i<7;i++){const d=addDays(weekStart,i),iso=toISO(d),day=ensureDay(iso),el=document.createElement('div');el.className='plan-day';const names=[...day.activities,...day.custom];el.innerHTML=`<div class="plan-head"><div><strong>${DOW[i]} · ${fmt(d)}</strong><p class="mini">${iso===toISO(new Date())?'今天 · ':''}${names.length?`已安排 ${names.length} 项`:'还没安排'}</p></div><span class="chip gray">${names.length} 项</span></div><div class="chip-wrap"></div><div class="day-actions"><button class="btn green">＋ 添加计划</button><button class="btn light">去打卡</button></div>`;const chips=el.querySelector('.chip-wrap');if(!names.length) chips.innerHTML='<div class="mini">暂无计划，点击添加。</div>';day.activities.forEach((k,idx)=>{const t=templates[k];const c=document.createElement('button');c.className=`chip ${t.color} remove`;c.textContent='× '+t.name;c.onclick=()=>{day.activities.splice(idx,1);cleanDone(day);saveState();render();showToast('已删除')};chips.appendChild(c)});day.custom.forEach((n,idx)=>{const c=document.createElement('button');c.className='chip gray remove';c.textContent='× '+n;c.onclick=()=>{day.custom.splice(idx,1);cleanDone(day);saveState();render();showToast('已删除')};chips.appendChild(c)});const bs=el.querySelectorAll('.day-actions button');bs[0].onclick=()=>openModal(iso);bs[1].onclick=()=>{selectedDate=iso;setPanel('checkPanel')};box.appendChild(el)}}
+    function cleanDone(day){const valid=new Set();day.activities.forEach(k=>(templates[k]?.tasks||[]).forEach((_,i)=>valid.add(`${k}.${i}`)));day.custom.forEach((_,i)=>valid.add(`custom.${i}`));Object.keys(day.done||{}).forEach(k=>{if(!valid.has(k))delete day.done[k]})}
+    function renderCheckin(){const day=ensureDay(selectedDate), all=tasksFor(selectedDate), done=all.filter(t=>day.done[t.id]).length;document.getElementById('checkTitle').textContent=`${cnDate(selectedDate)} 打卡`;document.getElementById('checkSub').textContent=all.length?`${DOW[dayIndex(selectedDate)]} · 已完成 ${done}/${all.length}`:'这一天还没有计划';document.getElementById('doneNum').textContent=`${done}/${all.length}`;document.getElementById('totalProgress').style.width=all.length?`${done/all.length*100}%`:'0%';['weight','sleep','energy','note'].forEach(id=>{document.getElementById(id).value=day[id]||''});const box=document.getElementById('todayActivities');box.innerHTML='';if(!all.length){box.innerHTML='<div class="empty">这一天还没有排运动。<br><button class="btn green" id="addFromEmpty" style="margin-top:10px">去添加计划</button></div>';document.getElementById('addFromEmpty').onclick=()=>openModal(selectedDate);return}const groups={};all.forEach(t=>{(groups[t.activity]||(groups[t.activity]=[])).push(t)});Object.keys(groups).forEach(k=>{const title=k==='custom'?'自定义项目':templates[k].name;const card=document.createElement('div');card.className='activity';card.innerHTML=`<div class="activity-head"><div class="activity-title">${title}</div><span class="chip ${k==='custom'?'gray':templates[k].color}">${groups[k].filter(t=>day.done[t.id]).length}/${groups[k].length}</span></div>`;groups[k].forEach(t=>{const row=document.createElement('div');row.className='task'+(day.done[t.id]?' done':'');row.innerHTML=`<input type="checkbox" ${day.done[t.id]?'checked':''}/><label>${t.title}<small>${t.desc}</small></label>`;row.querySelector('input').onchange=e=>{day.done[t.id]=e.target.checked;saveState();render();};card.appendChild(row)});box.appendChild(card)})}
+    function setPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tabbtn').forEach(b=>b.classList.toggle('active',b.dataset.panel===id));render()}
+    function openModal(iso=selectedDate){const day=ensureDay(iso);modalDraft={date:iso,activities:[...day.activities],custom:[...day.custom]};document.getElementById('planModal').classList.add('show');document.getElementById('planModal').setAttribute('aria-hidden','false');renderModal()}
+    function closeModal(){document.getElementById('planModal').classList.remove('show');document.getElementById('planModal').setAttribute('aria-hidden','true')}
+    function renderModal(){const sel=document.getElementById('modalDate');sel.innerHTML='';for(let i=0;i<7;i++){const d=addDays(weekStart,i),iso=toISO(d),op=document.createElement('option');op.value=iso;op.textContent=`${DOW[i]} · ${fmt(d)}`;sel.appendChild(op)}sel.value=modalDraft.date;document.getElementById('modalSub').textContent=`保存到 ${cnDate(modalDraft.date)}，会出现在本周计划和当日打卡里。`;const grid=document.getElementById('pickerGrid');grid.innerHTML='';order.forEach(k=>{const t=templates[k],b=document.createElement('button');b.className='pick'+(modalDraft.activities.includes(k)?' selected':'');b.innerHTML=`<strong>${t.name}</strong><small>${t.tasks.length} 个打卡项</small>`;b.onclick=()=>{const idx=modalDraft.activities.indexOf(k);idx>=0?modalDraft.activities.splice(idx,1):modalDraft.activities.push(k);renderModal()};grid.appendChild(b)});document.getElementById('customPlanName').value=''}
+    function saveModal(){const day=ensureDay(modalDraft.date);day.activities=[...new Set(modalDraft.activities)];day.custom=[...new Set(modalDraft.custom)];cleanDone(day);selectedDate=modalDraft.date;saveState();closeModal();render();showToast('已保存到周计划')}
+    function applyDefault(){for(let i=0;i<7;i++){const iso=toISO(addDays(weekStart,i)),day=ensureDay(iso);day.activities=[...defaultPlan[i]];day.custom=[];day.done={}}saveState();render();showToast('已套用常用计划')}
+    function clearWeek(){for(let i=0;i<7;i++){const iso=toISO(addDays(weekStart,i));state.days[iso]={activities:[],custom:[],done:{},weight:'',sleep:'',energy:'',note:''}}saveState();render();showToast('已清空本周')}
+    updateClock();setInterval(updateClock,30000);render();
+    document.querySelectorAll('.tabbtn').forEach(b=>b.onclick=()=>setPanel(b.dataset.panel));document.getElementById('prevWeek').onclick=()=>{weekStart=addDays(weekStart,-7);selectedDate=toISO(weekStart);render()};document.getElementById('nextWeek').onclick=()=>{weekStart=addDays(weekStart,7);selectedDate=toISO(weekStart);render()};document.getElementById('todayWeek').onclick=()=>{weekStart=getMonday(new Date());selectedDate=toISO(new Date());render()};document.getElementById('openAddPlan').onclick=()=>openModal(selectedDate);document.getElementById('applyDefault').onclick=applyDefault;document.getElementById('clearWeek').onclick=()=>{if(confirm('确定清空本周计划和打卡吗？'))clearWeek()};
+    ['weight','sleep','energy','note'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{ensureDay(selectedDate)[id]=e.target.value;saveState()}));document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>{const n=document.getElementById('note');n.value=(n.value?n.value+'\n':'')+b.dataset.note;ensureDay(selectedDate).note=n.value;saveState();showToast('已加入备注')});
+    document.getElementById('closeModal').onclick=closeModal;document.getElementById('planModal').onclick=e=>{if(e.target.id==='planModal')closeModal()};document.getElementById('modalDate').onchange=e=>{modalDraft.date=e.target.value;const day=ensureDay(modalDraft.date);modalDraft.activities=[...day.activities];modalDraft.custom=[...day.custom];renderModal()};document.getElementById('addCustomInModal').onclick=()=>{const input=document.getElementById('customPlanName'),v=input.value.trim();if(v&&!modalDraft.custom.includes(v)){modalDraft.custom.push(v);input.value='';showToast('已加入，记得保存')}};document.getElementById('saveModalPlan').onclick=saveModal;
+    document.getElementById('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jade-fit-backup.json';a.click();URL.revokeObjectURL(a.href)};document.getElementById('importDataBtn').onclick=()=>document.getElementById('importData').click();document.getElementById('importData').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);saveState();render();showToast('导入成功')}catch(err){alert('导入失败，文件格式不对')}};r.readAsText(f)};document.getElementById('resetAll').onclick=()=>{if(confirm('确定清空所有记录吗？不能撤销。')){state={days:{}};saveState();render();showToast('已清空')}};
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBox').classList.add('show')});document.getElementById('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBox').classList.remove('show')};
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+  </script>
+</body>
+</html>
